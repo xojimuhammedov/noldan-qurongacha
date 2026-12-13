@@ -289,3 +289,8 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
   .show-sm { display: inline; }
   .levels__head { flex-direction: column; gap: 4px; }
 }
+
+/* ---------- Natijalar vaqtincha yopiq ----------
+   Qayta ochish: shu blokni o'chiring va natijalar.html'dagi
+   "NATIJALAR YOPIQ" qatorlarini olib tashlang. */
+[data-natijalar] { display: none !important; }
