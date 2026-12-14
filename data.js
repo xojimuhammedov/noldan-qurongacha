@@ -85,35 +85,47 @@ window.AUDIENCE = [
 ];
 
 /* ---------- KO‘P BERILADIGAN SAVOLLAR ----------
-   a — javob; bir nechta xatboshi bo‘lsa massiv qilib yozing */
+   a — javob; bir nechta xatboshi bo‘lsa massiv qilib yozing.
+   proof — rasmlar ustidagi qisqa yozuv, photos — tolibalar izohlari skrinshotlari (ixtiyoriy). */
 window.FAQ = [
   {
     q: "Arab harflarini umuman bilmayman, mutlaqo noldan boshlasam o‘rgana olamanmi?",
-    a: "Albatta. Kurs dasturi aynan hech qanday boshlang‘ich bilimi bo‘lmaganlar uchun moslab tuzilgan.",
+    a: "Kursimiz aynan birinchi marta harflar bilan tanishayotgan qizlarimiz uchun mo‘ljallangan. Dastur eng oddiy tushuntirishlardan boshlab, bosqichma-bosqich tuzilgan.",
+    proof: "Avval bitta harfni ham tanimay, kursimizda noldan o‘rgangan tolibalarimizning natijasi:",
+    photos: ["media/faq/faq1-1.jpg", "media/faq/faq1-2.jpg", "media/faq/faq1-3.jpg"],
   },
   {
-    q: "Yoshim katta / talaffuzim qotib qolgan bo‘lsa, maxrajlarni to‘g‘rilay olamanmi?",
-    a: [
-      "Ilm olishning yoshi yo‘q. 6 yillik tajribamizda 6 yoshdan 60 yoshgacha bo‘lgan yuzlab ayol-qizlarimiz noldan boshlab o‘z talaffuzlarini to‘g‘rilashgan.",
-      "Asosiysi — to‘g‘ri metodika, sabr va berilgan mashqlarni muntazam bajarish.",
-    ],
+    q: "Yoshim katta / talaffuzim qotib qolgan bo‘lsa, maxrajlarni to‘g‘rilab, qoidalarni o‘rgana olarmikinman?",
+    a: "Maxraj yoshga qaramaydi. To‘g‘ri mashq, sabr va har bir a’zoning joyini bilish orqali har qanday yoshda ham talaffuzni to‘g‘rilash mumkin.",
+    proof: "45–50+ yoshdagi tolibalarimizning izohlari:",
+    photos: ["media/faq/faq2-1.jpg", "media/faq/faq2-2.jpg", "media/faq/faq2-3.jpg"],
   },
   {
-    q: "Ishim, o‘qishim yoki kichik bolalarim bor. Vaqtim kam bo‘lsa, ulgura olamanmi?",
+    q: "Ishim, o‘qishim yoki kichik farzandim bor. Darslarga ulgura olamanmi?",
     a: [
-      "Darslar sizning kunlik tartibingizga xalal bermasligi uchun qulay formatda taqdim etiladi. Siz darslarni o‘zingizga qulay vaqtda ko‘rib, mustaqil mashq qilishingiz mumkin.",
-      "Eng muhimi — kuniga 40 daqiqa ajrata olsangiz kifoya.",
+      "Darslar qulay formatda beriladi: onlayn o‘tiladi va yozib olinadi.",
+      "Darsdan keyin o‘zingizga qulay vaqtda yana ko‘rib, bemalol o‘zlashtirishingiz mumkin.",
     ],
+    proof: "Emizikli farzandi, 2–3 ta bolasi, ishi va uy ishlari bilan birga bemalol o‘zlashtirgan tolibalarimizning izohlari:",
+    photos: ["media/faq/faq3-1.jpg", "media/faq/faq3-2.jpg", "media/faq/faq3-3.jpg"],
   },
   {
     q: "Onlayn tarzda tajvidni va harflarning maxrajini to‘g‘ri o‘rganish mumkinmi?",
     a: "Darslardagi ko‘rsatmalarga amal qilib mashq qilsangiz, onlayn formatda ham mustahkam natijaga erishasiz.",
   },
   {
-    q: "Avval ham bir necha bor boshlab, oxiriga yetkaza olmaganman. Bu safar ham chala qolib ketmaydimi?",
-    a: "Ko‘pincha darslarning chala qolishiga tartibsiz ma’lumotlar va murakkab tushuntirishlar sabab bo‘ladi. Ushbu kursda esa ma’lumotlar yengildan og‘irga qarab tizimli joylashtirilgan. Tizim aniq bo‘lgani uchun charchab qolmaysiz va bosqichma-bosqich oxiriga yetasiz.",
+    q: "Oldin ham boshlagandim, lekin oxiriga yetkaza olmay tashlab qo‘yganman. Bu safar ham shunday bo‘lmaydimi?",
+    a: [
+      "Chala qolishining sababi odatda tizimsizlik va haddan tashqari murakkab tushuntirishlarda bo‘ladi. Bizda har bir qoida amaliyot bilan mustahkamlanadi, shu sababli toliba zerikib yoki chalkashib qolmaydi.",
+      "Bizda hammasi isboti bilan — quruq gap va va’dalardan yiroqmiz :)",
+    ],
+    proof: "Oldin bir necha bor chala qoldirib, aynan shu kursda natijaga erishgan tolibalarimizning izohlari:",
+    photos: ["media/faq/faq4-1.jpg", "media/faq/faq4-2.jpg", "media/faq/faq4-3.jpg", "media/faq/faq4-4.jpg"],
   },
 ];
+
+/* FAQ javoblari ostidagi imzo */
+window.FAQ_SIGN = "— Xoyrunnisangizdan";
 
 /* Imtihon turlari: nomi va maksimal ball */
 window.EXAMS = [

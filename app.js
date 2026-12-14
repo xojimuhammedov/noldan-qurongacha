@@ -62,9 +62,47 @@
   const F = window.FAQ;
   if (F && $("#faq")) {
     $("#faq").innerHTML = F.map((f, i) => {
-      const ans = (Array.isArray(f.a) ? f.a : [f.a]).map(p => `<p>${esc(p)}</p>`).join("");
+      const ans = (Array.isArray(f.a) ? f.a : [f.a]).map(p => `<p>${esc(p)}</p>`).join("")
+        + (f.photos && f.photos.length ? `
+          ${f.proof ? `<p class="qa__proof">${esc(f.proof)}</p>` : ""}
+          <div class="shots">${f.photos.map(src =>
+            `<button class="shot" type="button" data-full="${esc(src)}" aria-label="Izohni kattalashtirish"><img src="${esc(src)}" alt="Toliba izohi" loading="lazy"></button>`).join("")}</div>` : "")
+        + (window.FAQ_SIGN && f.photos ? `<p class="qa__sign">${esc(window.FAQ_SIGN)}</p>` : "");
       return `<details class="qa"${i === 0 ? " open" : ""}><summary><span class="qa__n">${i + 1}</span><span class="qa__q">${esc(f.q)}</span><span class="qa__ic" aria-hidden="true"></span></summary><div class="qa__a">${ans}</div></details>`;
     }).join("");
+  }
+
+  /* --- photo viewer for testimonial screenshots --- */
+  if (document.querySelector(".shot")) {
+    const box = document.createElement("div");
+    box.className = "lb"; box.hidden = true;
+    box.innerHTML = `<button class="lb__x" type="button" aria-label="Yopish">×</button>
+      <button class="lb__nav lb__prev" type="button" aria-label="Oldingi">‹</button>
+      <img class="lb__img" alt="Toliba izohi">
+      <button class="lb__nav lb__next" type="button" aria-label="Keyingi">›</button>`;
+    document.body.appendChild(box);
+    let list = [], at = 0;
+    const show = () => { box.querySelector(".lb__img").src = list[at]; box.classList.toggle("lb--one", list.length < 2); };
+    const close = () => { box.hidden = true; document.body.style.overflow = ""; };
+    const step = d => { at = (at + d + list.length) % list.length; show(); };
+    document.addEventListener("click", e => {
+      const b = e.target.closest(".shot");
+      if (!b) return;
+      list = [...b.parentElement.querySelectorAll(".shot")].map(x => x.dataset.full);
+      at = list.indexOf(b.dataset.full);
+      show(); box.hidden = false; document.body.style.overflow = "hidden";
+    });
+    box.addEventListener("click", e => {
+      if (e.target.closest(".lb__prev")) step(-1);
+      else if (e.target.closest(".lb__next")) step(1);
+      else if (!e.target.closest(".lb__img")) close();
+    });
+    document.addEventListener("keydown", e => {
+      if (box.hidden) return;
+      if (e.key === "Escape") close();
+      if (e.key === "ArrowLeft") step(-1);
+      if (e.key === "ArrowRight") step(1);
+    });
   }
 
   /* --- bonus page --- */
