@@ -9,8 +9,8 @@ window.SITE = {
   name: "Noldan Qur’ongacha",       // logotip yonidagi asosiy nom
   subtitle: "MUALLIFLIK LOYIHASI",  // nom ostidagi kichik yozuv
   initials: "NQ",                   // logotip belgisidagi harflar
-  managerUrl: "https://t.me/username_manager?text=Assalomu%20alaykum!%20Kursga%20yozilmoqchiman",
-  managerHandle: "@username_manager",
+  managerUrl: "https://t.me/xoyrunnisamanager",
+  managerHandle: "@xoyrunnisamanager",
   channelUrl: "https://t.me/kanal_nomi",
   channelHandle: "@kanal_nomi",
   description: "Ayol-qizlar uchun mualliflik loyihasi. Harflarning maxraji, sifati va tajvid qoidalarini amaliyotda mustahkamlab, Qur’onni to‘g‘ri va ravon o‘qishga olib chiqadigan tizimli ta’lim dasturi.",
