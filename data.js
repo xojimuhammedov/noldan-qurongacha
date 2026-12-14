@@ -178,11 +178,17 @@ window.BONUS = {
   ],
 };
 
-/* ---------- TOLIBALAR FIKRI (ovozli otzivlar) ----------
-   Har bir otziv: ism, qisqa izoh va audio fayl (masalan "media/otziv-1.mp3").
+/* ---------- TOLIBALAR FIKRI (ovozli va dumaloq video otzivlar) ----------
+   Har bir otziv: ism, ixtiyoriy izoh va fayl.
+   audio — ovozli xabar (m4a/mp3), video — dumaloq video (mp4).
    Ro'yxat bo'sh bo'lsa, bo'lim saytda ko'rinmaydi.
-   Bo'limga tushganda birinchi audio o'zi yangray boshlaydi.
-   Namuna:
-   { name: "Madina", note: "3 oyda noldan ravon o‘qishgacha", audio: "media/otziv-1.mp3" }, */
+   Bo'limga tushganda birinchi otziv o'zi yangraydi, tugagach keyingisi boshlanadi. */
 window.REVIEWS = [
+  { name: "Sarvinoz", audio: "media/otziv-1-sarvinoz.m4a" },
+  { name: "Sarvinoz", video: "media/otziv-2-sarvinoz.mp4" },
+  { name: "Gulnoza", audio: "media/otziv-4-gulnoza.m4a" },
+  { name: "Sarvinoz", video: "media/otziv-3-sarvinoz.mp4" },
+  { name: "Gulnoza", audio: "media/otziv-5-gulnoza.m4a" },
+  { name: "Gulnoza", audio: "media/otziv-6-gulnoza.m4a" },
+  { name: "Komila", audio: "media/otziv-7-komila.m4a" },
 ];

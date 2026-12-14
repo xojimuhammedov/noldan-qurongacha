@@ -90,28 +90,39 @@
   if (RV && RV.length && $("#reviews")) {
     $("#otzivlar").hidden = false;
     const fmt = t => isFinite(t) ? `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, "0")}` : "0:00";
-    $("#reviews").innerHTML = RV.map((r, i) => `
-      <article class="card rvc" data-i="${i}">
-        <button class="rvc__play" type="button" aria-label="${esc(r.name)} otzivini tinglash"><span class="rvc__ic"></span></button>
+    $("#reviews").innerHTML = RV.map((r, i) => {
+      const isVid = !!r.video;
+      const label = r.note || (isVid ? "Video otziv" : "Ovozli otziv");
+      const btn = isVid
+        ? `<button class="rvc__round" type="button" aria-label="${esc(r.name)} video otzivini ko‘rish"><video playsinline preload="metadata" src="${esc(r.video)}#t=0.5"></video><span class="rvc__ov"><span class="rvc__ic"></span></span></button>`
+        : `<button class="rvc__play" type="button" aria-label="${esc(r.name)} otzivini tinglash"><span class="rvc__ic"></span></button>`;
+      return `
+      <article class="card rvc${isVid ? " rvc--video" : ""}" data-i="${i}">
+        ${btn}
         <div class="rvc__body">
           <p class="rvc__name">${esc(r.name)}</p>
-          ${r.note ? `<p class="rvc__note">${esc(r.note)}</p>` : ""}
+          <p class="rvc__note">${esc(label)}</p>
           <div class="rvc__bar"><span class="rvc__fill"></span></div>
         </div>
         <span class="rvc__time">0:00</span>
-        <audio preload="metadata" src="${esc(r.audio)}"></audio>
-      </article>`).join("");
+        ${isVid ? "" : `<audio preload="metadata" src="${esc(r.audio)}"></audio>`}
+      </article>`;
+    }).join("");
 
     const cards = [...document.querySelectorAll(".rvc")];
-    const audios = cards.map(c => c.querySelector("audio"));
+    const audios = cards.map(c => c.querySelector("audio, video"));
     let autoplayed = false, waitingForTap = false;
 
     const stopOthers = keep => audios.forEach(a => { if (a !== keep) a.pause(); });
-    const play = a => { stopOthers(a); return a.play(); };
+    const play = a => {
+      stopOthers(a);
+      if (a.tagName === "VIDEO" && !a.dataset.started) { a.dataset.started = "1"; a.currentTime = 0; }
+      return a.play();
+    };
 
     cards.forEach((c, i) => {
       const a = audios[i], fill = c.querySelector(".rvc__fill"), time = c.querySelector(".rvc__time");
-      c.querySelector(".rvc__play").addEventListener("click", () => {
+      c.querySelector(".rvc__play, .rvc__round").addEventListener("click", () => {
         autoplayed = true; waitingForTap = false;
         cards.forEach(x => x.classList.remove("is-hint"));
         a.paused ? play(a).catch(() => {}) : a.pause();
