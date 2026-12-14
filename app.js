@@ -67,6 +67,97 @@
     }).join("");
   }
 
+  /* --- bonus page --- */
+  const B = window.BONUS;
+  if (B && $("#b-title")) {
+    document.title = `Bonus — ${S.name}`;
+    $("#b-eyebrow").textContent = B.eyebrow;
+    $("#b-title").textContent = B.title;
+    $("#b-lead").textContent = B.lead;
+    $("#b-lessons").innerHTML = B.lessons.map((x, i) =>
+      `<article class="card lesson"><span class="lesson__n">${i + 1}-dars</span><h3>${esc(x.title)}</h3><p>${esc(x.text)}</p></article>`).join("");
+    if (B.video) {
+      const v = $("#b-video");
+      v.src = B.video;
+      if (B.poster) v.poster = B.poster;
+      $("#b-video-note").textContent = B.videoNote || "";
+      $("#b-video-wrap").hidden = false;
+    }
+  }
+
+  /* --- voice reviews: first one plays by itself when the section comes into view --- */
+  const RV = window.REVIEWS;
+  if (RV && RV.length && $("#reviews")) {
+    $("#otzivlar").hidden = false;
+    const fmt = t => isFinite(t) ? `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, "0")}` : "0:00";
+    $("#reviews").innerHTML = RV.map((r, i) => `
+      <article class="card rvc" data-i="${i}">
+        <button class="rvc__play" type="button" aria-label="${esc(r.name)} otzivini tinglash"><span class="rvc__ic"></span></button>
+        <div class="rvc__body">
+          <p class="rvc__name">${esc(r.name)}</p>
+          ${r.note ? `<p class="rvc__note">${esc(r.note)}</p>` : ""}
+          <div class="rvc__bar"><span class="rvc__fill"></span></div>
+        </div>
+        <span class="rvc__time">0:00</span>
+        <audio preload="metadata" src="${esc(r.audio)}"></audio>
+      </article>`).join("");
+
+    const cards = [...document.querySelectorAll(".rvc")];
+    const audios = cards.map(c => c.querySelector("audio"));
+    let autoplayed = false, waitingForTap = false;
+
+    const stopOthers = keep => audios.forEach(a => { if (a !== keep) a.pause(); });
+    const play = a => { stopOthers(a); return a.play(); };
+
+    cards.forEach((c, i) => {
+      const a = audios[i], fill = c.querySelector(".rvc__fill"), time = c.querySelector(".rvc__time");
+      c.querySelector(".rvc__play").addEventListener("click", () => {
+        autoplayed = true; waitingForTap = false;
+        cards.forEach(x => x.classList.remove("is-hint"));
+        a.paused ? play(a).catch(() => {}) : a.pause();
+      });
+      c.querySelector(".rvc__bar").addEventListener("click", e => {
+        if (!a.duration) return;
+        const r = e.currentTarget.getBoundingClientRect();
+        a.currentTime = ((e.clientX - r.left) / r.width) * a.duration;
+      });
+      a.addEventListener("loadedmetadata", () => { time.textContent = fmt(a.duration); });
+      a.addEventListener("timeupdate", () => {
+        fill.style.width = a.duration ? `${(a.currentTime / a.duration) * 100}%` : "0";
+        time.textContent = fmt(a.currentTime || a.duration);
+      });
+      a.addEventListener("play", () => c.classList.add("is-playing"));
+      a.addEventListener("pause", () => c.classList.remove("is-playing"));
+      a.addEventListener("ended", () => {
+        c.classList.remove("is-playing");
+        if (audios[i + 1]) play(audios[i + 1]).catch(() => {});
+      });
+    });
+
+    /* Browsers block sound until the visitor has touched the page once.
+       If that happens, the first card is highlighted and the first tap anywhere starts it. */
+    const tryAuto = () => {
+      if (autoplayed) return;
+      autoplayed = true;
+      play(audios[0]).catch(() => {
+        autoplayed = false; waitingForTap = true;
+        cards[0].classList.add("is-hint");
+      });
+    };
+    const unlock = e => {
+      if (e.target.closest && e.target.closest(".rvc")) return; // card's own button handles it
+      if (waitingForTap && inView) { waitingForTap = false; cards[0].classList.remove("is-hint"); tryAuto(); }
+    };
+    ["pointerdown", "keydown", "touchstart"].forEach(ev => document.addEventListener(ev, unlock, { passive: true }));
+
+    let inView = false;
+    new IntersectionObserver(es => es.forEach(e => {
+      inView = e.isIntersecting;
+      if (inView) tryAuto();
+      else stopOthers(null);
+    }), { threshold: 0.45 }).observe($("#otzivlar"));
+  }
+
   /* --- results page only --- */
   if (!$("#rows")) return;
 

@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bonus — Noldan Qur’ongacha</title>
+  <meta name="description" content="Noldan Qur’ongacha — ayol-qizlar uchun mualliflik loyihasi. Qur’onni to‘g‘ri va ravon o‘qishni noldan boshlaymiz.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Spectral:wght@400;500;600&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar__in">
+    <a class="brand" href="index.html#kurs">
+      <span class="brand__mark" data-site="initials">UI</span>
+      <span class="brand__text">
+        <span class="brand__name" data-site="name">Ustoz Ismi</span>
+        <span class="brand__sub" data-site="subtitle">ACADEMY</span>
+      </span>
+    </a>
+    <nav class="nav">
+      <a class="nav__link hide-md" href="index.html#kurs">Kurs</a>
+      <a class="nav__link hide-md" href="index.html#organasiz">Nimalarni o‘rganasiz</a>
+      <a class="nav__link hide-md" href="index.html#ustoz">Ustoza</a>
+      <a class="nav__link hide-md" href="index.html#kimlar">Kimlar uchun</a>
+      <a class="nav__link hide-md" href="index.html#savollar">Savollar</a>
+      <a class="nav__link is-active" href="bonus.html">Bonus</a>
+      <a class="nav__link" href="natijalar.html" data-natijalar>Natijalar</a>
+      <a class="btn btn--light" data-href="managerUrl" href="#" target="_blank" rel="noopener"><span class="hide-sm">Menejerga yozish</span><span class="show-sm">Yozish</span> <span class="arr">↗</span></a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero bonus-hero">
+    <div class="wrap">
+      <p class="eyebrow" id="b-eyebrow"></p>
+      <h1 class="hero__title hero__title--sm" id="b-title"></h1>
+      <p class="hero__lead bonus-hero__lead" id="b-lead"></p>
+    </div>
+  </section>
+
+  <section class="bonus-video" id="b-video-wrap" hidden>
+    <div class="wrap">
+      <figure class="bvid">
+        <video id="b-video" controls playsinline preload="metadata"></video>
+        <figcaption id="b-video-note"></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <p class="eyebrow">3 ta video dars</p>
+      <h2 class="h2">Darsliklarda nimalar bor?</h2>
+      <div class="lessons" id="b-lessons"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="cta">
+      <h2 class="cta__title">Keyingi e'lon —<br>sizning natijangiz</h2>
+      <p class="cta__text">Menejerimga yozing — darajangizni aniqlab, qaysi yo'l tezroq olib borishini aytadi.</p>
+      <div class="cta__btns">
+        <a class="btn btn--light" data-href="managerUrl" href="#" target="_blank" rel="noopener">Menejerga yozish <span class="arr">↗</span></a>
+        <a class="btn btn--ghost" href="natijalar.html" data-natijalar>Natijalarni ko‘rish</a>
+      </div>
+    </div>
+
+    <div class="foot__grid">
+      <div>
+        <span class="brand__mark brand__mark--lg" data-site="initials">UI</span>
+        <p class="foot__eyebrow"><span data-site="name"></span> · <span data-site="subtitle"></span></p>
+        <p class="foot__desc" data-site="description"></p>
+      </div>
+      <div>
+        <p class="foot__h">Sahifalar</p>
+        <a class="foot__a" href="index.html">Kurs haqida</a>
+        <a class="foot__a" href="index.html#organasiz">Nimalarni o‘rganasiz</a>
+        <a class="foot__a" href="index.html#ustoz">Ustoza</a>
+        <a class="foot__a" href="index.html#kimlar">Kimlar uchun</a>
+        <a class="foot__a" href="index.html#savollar">Savollar</a>
+        <a class="foot__a" href="bonus.html">Bonus</a>
+        <a class="foot__a" href="natijalar.html" data-natijalar>Natijalar</a>
+      </div>
+      <div>
+        <p class="foot__h">Aloqa</p>
+        <a class="foot__a" data-href="managerUrl" target="_blank" rel="noopener" href="#"><span data-site="managerHandle"></span> — yozilish</a>
+        <a class="foot__a" data-href="channelUrl" target="_blank" rel="noopener" href="#">Kanal: <span data-site="channelHandle"></span></a>
+      </div>
+    </div>
+
+    <div class="foot__bottom">
+      <span>© <span data-site="year"></span> <span data-site="name"></span> · <span data-site="subtitle"></span></span>
+      <span data-site="tagline"></span>
+    </div>
+  </div>
+</footer>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

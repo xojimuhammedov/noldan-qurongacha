@@ -159,3 +159,30 @@ window.RESULTS = [
   { level: "B1", name: "Namuna T.", exam: "B", course: "Kurs 5", duration: "1 oy",     score: 44.5,  post: "#" },
   { level: "B1", name: "Namuna U.", exam: "B", course: "Kurs 4", duration: "1,5–6 oy", label: "4 oy",  score: 41,    post: "#" },
 ];
+
+/* ---------- BONUS (bonus.html sahifasi) ----------
+   video — 1 daqiqalik parcha fayli, masalan "media/bonus.mp4".
+           Bo'sh qoldirilsa, video bloki ko'rinmaydi.
+   poster — video ochilguncha ko'rinadigan rasm (ixtiyoriy). */
+window.BONUS = {
+  eyebrow: "Kurs ishtirokchilari uchun bonus",
+  title: "Notiq Omar Halildan 3 ta video darslik",
+  lead: "Qur’onni to‘g‘ri o‘qishda faqat harflarning maxrajini bilishning o‘zi yetarli emas. Nafasni boshqarish, ovozdan to‘g‘ri foydalanish va tovushlarni aniq talaffuz qilish ham muhim. Shu sababli Notiq Omar Halildan 3 ta qo‘shimcha video dars tayyorlatganmiz.",
+  video: "",
+  poster: "",
+  videoNote: "Darslikdan 1 daqiqalik parcha",
+  lessons: [
+    { title: "Nafas mexanikasi", text: "To‘g‘ri nafas olish va chiqarish, oyatlarni o‘qishda nafasni to‘g‘ri taqsimlash va o‘qishni ravon davom ettirish." },
+    { title: "Ovoz texnikasi", text: "Ovozdan to‘g‘ri foydalanish, og‘iz, til va lab harakatlarini boshqarish orqali tovushlarni aniq chiqarish." },
+    { title: "Artikulyatsiya va fonemalar", text: "Har bir tovushni tiniq, toza va o‘z o‘rnidan talaffuz qilish ustida ishlash." },
+  ],
+};
+
+/* ---------- TOLIBALAR FIKRI (ovozli otzivlar) ----------
+   Har bir otziv: ism, qisqa izoh va audio fayl (masalan "media/otziv-1.mp3").
+   Ro'yxat bo'sh bo'lsa, bo'lim saytda ko'rinmaydi.
+   Bo'limga tushganda birinchi audio o'zi yangray boshlaydi.
+   Namuna:
+   { name: "Madina", note: "3 oyda noldan ravon o‘qishgacha", audio: "media/otziv-1.mp3" }, */
+window.REVIEWS = [
+];
