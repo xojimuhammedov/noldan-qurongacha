@@ -39,6 +39,21 @@ window.COURSE = {
   ],
 };
 
+/* ---------- BU KURSDA SIZNI NIMALAR KUTYAPTI? (kurs formati) ----------
+   duration — katta qilib ko‘rsatiladigan davomiylik, items — kurs shartlari */
+window.FORMAT = {
+  eyebrow: "Kurs formati",
+  title: "Bu kursda sizni nimalar kutyapti?",
+  duration: { big: "3 oy", label: "kurs davomiyligi" },
+  items: [
+    { title: "Haftasiga 4 kun dars", text: "Barcha darslar jonli tarzda o‘tiladi. Darslarni qayta ko‘rishingiz uchun yozib olinadi." },
+    { title: "Ikki ustoz ko‘magi", text: "Darslar davomida men bilan birga tajribali ustoz ham sizlar bilan ishlaydi. Ya’ni sizda ham ustoz, ham kurator bo‘ladi." },
+    { title: "Doimiy aloqa", text: "Kurs davomida savollaringiz bilan menga murojaat qilishingiz va kerakli yordamni olishingiz mumkin." },
+    { title: "Har darsda amaliy vazifalar", text: "Berilgan topshiriqlar ikkala ustoz tomonidan ham tekshiriladi va nazorat qilinadi." },
+    { title: "Har oy yakuniy imtihon", text: "O‘tilgan mavzular bo‘yicha bilimlaringiz sinovdan o‘tkaziladi." },
+  ],
+};
+
 /* ---------- KURSDAN NIMALARNI O‘RGANASIZ ----------
    tags — ixtiyoriy: karta ostida teglar sifatida chiqadi */
 window.LEARN = [
@@ -180,14 +195,29 @@ window.BONUS = {
   eyebrow: "Kurs ishtirokchilari uchun bonus",
   title: "Notiq Omar Halildan 3 ta video darslik",
   lead: "Qur’onni to‘g‘ri o‘qishda faqat harflarning maxrajini bilishning o‘zi yetarli emas. Nafasni boshqarish, ovozdan to‘g‘ri foydalanish va tovushlarni aniq talaffuz qilish ham muhim. Shu sababli Notiq Omar Halildan 3 ta qo‘shimcha video dars tayyorlatganmiz.",
-  video: "",
-  poster: "",
-  videoNote: "Darslikdan 1 daqiqalik parcha",
+  video: "media/bonus-omar-halil.mp4",
+  poster: "media/bonus-poster.jpg",
+  videoNote: "Darslikdan parcha",
   lessons: [
     { title: "Nafas mexanikasi", text: "To‘g‘ri nafas olish va chiqarish, oyatlarni o‘qishda nafasni to‘g‘ri taqsimlash va o‘qishni ravon davom ettirish." },
     { title: "Ovoz texnikasi", text: "Ovozdan to‘g‘ri foydalanish, og‘iz, til va lab harakatlarini boshqarish orqali tovushlarni aniq chiqarish." },
     { title: "Artikulyatsiya va fonemalar", text: "Har bir tovushni tiniq, toza va o‘z o‘rnidan talaffuz qilish ustida ishlash." },
   ],
+};
+
+/* ---------- ILMIY SUHBATLAR (bonus.html, darsliklardan keyin) ----------
+   Ustozning o‘z matni. topics — mavzular, quote — tolibalar fikri. */
+window.BONUS_TALKS = {
+  eyebrow: "Yana bir bonus",
+  title: "Bizning kursda faqat tajvid o‘rganmaysiz",
+  paras: [
+    "Men tolibalarimning faqat to‘g‘ri o‘qiydigan emas, ilmli, ongli ayol bo‘lib chiqishini xohlayman.",
+    "Shuning uchun tajvid darslaridan tashqari, haftada 2 marta dars oldidan turli mavzularda ilmiy suhbatlar o‘tkazaman.",
+  ],
+  when: "Haftada 2 marta, dars oldidan",
+  topics: ["Tavba", "Hasad", "Kibr", "Qazoi qadar", "Ayollar bilishi lozim bo‘lgan masalalar", "O‘zim o‘rganayotgan ilmlardan ulashaman"],
+  quote: "Ustoz, xuddi izlab yurgan savolimga javob bo‘ldi.",
+  quoteNote: "Ko‘pchilik tolibalar shunday yozishadi",
 };
 
 /* ---------- TOLIBALAR FIKRI (ovozli va dumaloq video otzivlar) ----------

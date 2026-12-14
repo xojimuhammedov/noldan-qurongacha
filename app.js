@@ -50,6 +50,15 @@
       `<article class="card aud__card"><span class="aud__n">${i + 1}</span><p>${esc(a)}</p></article>`).join("");
   }
 
+  const FM = window.FORMAT;
+  if (FM && $("#f-items")) {
+    $("#f-eyebrow").textContent = FM.eyebrow;
+    $("#f-title").textContent = FM.title;
+    $("#f-items").innerHTML =
+      `<div class="fmt__dur"><div class="hl__num">${esc(FM.duration.big)}</div><div class="hl__label">${esc(FM.duration.label)}</div></div>` +
+      FM.items.map((x, i) => `<article class="card fmt__card"><span class="about__n">0${i + 1}</span><h3>${esc(x.title)}</h3><p>${esc(x.text)}</p></article>`).join("");
+    $("#format").hidden = false;
+  }
   const L = window.LEARN;
   if (L && $("#learn")) {
     $("#learn").innerHTML = L.map((x, i) => {
@@ -121,6 +130,16 @@
       $("#b-video-note").textContent = B.videoNote || "";
       $("#b-video-wrap").hidden = false;
     }
+  }
+  const BT = window.BONUS_TALKS;
+  if (BT && $("#b-talks")) {
+    $("#t-eyebrow").textContent = BT.eyebrow;
+    $("#t-title").textContent = BT.title;
+    $("#t-text").innerHTML = BT.paras.map(x => `<p>${esc(x)}</p>`).join("");
+    $("#t-when").textContent = BT.when;
+    $("#t-topics").innerHTML = BT.topics.map(x => `<li>${esc(x)}</li>`).join("");
+    $("#t-quote").innerHTML = `<p>“${esc(BT.quote)}”</p><footer>— ${esc(BT.quoteNote)}</footer>`;
+    $("#b-talks").hidden = false;
   }
 
   /* --- voice reviews: first one plays by itself when the section comes into view --- */

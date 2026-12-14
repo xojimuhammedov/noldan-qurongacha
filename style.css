@@ -363,3 +363,25 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .lb__prev { left: 10px; } .lb__next { right: 10px; }
 .lb--one .lb__nav { display: none; }
 @media (max-width: 720px) { .lb { padding: 56px 12px; } .lb__nav { top: auto; bottom: 10px; transform: none; } .shots { grid-template-columns: repeat(3, 1fr); } }
+
+/* ---------- bonus: ilmiy suhbatlar ---------- */
+.talks { padding: 72px 0 84px; }
+.talks__grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 48px; align-items: start; }
+.talks__text p { margin: 0 0 14px; font-size: 18px; color: var(--ink-2); max-width: 560px; }
+.talks__when { display: inline-block; margin: 8px 0 0; padding: 8px 14px; border-radius: 4px; background: var(--green-700); color: #fff; font-weight: 700; font-size: 14px; letter-spacing: .02em; }
+.talks__topics { list-style: none; margin: 0 0 18px; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.talks__topics li { padding: 9px 14px; border: 1px solid #bdb7aa; border-radius: 4px; background: var(--paper); font-weight: 600; font-size: 15px; }
+.talks__quote { margin: 0; padding: 26px 28px; border-left: 4px solid var(--lime); }
+.talks__quote p { margin: 0 0 10px; font: italic 400 24px/1.35 var(--serif); color: var(--green-900); }
+.talks__quote footer { font-size: 14px; color: var(--ink-3); }
+@media (max-width: 900px) { .talks { padding: 56px 0 64px; } .talks__grid { grid-template-columns: 1fr; gap: 24px; } .talks__quote p { font-size: 21px; } }
+
+/* ---------- kurs formati (bosh sahifa) ---------- */
+.format { padding: 16px 0 80px; }
+.fmt { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 28px; }
+.fmt__dur { display: flex; flex-direction: column; justify-content: center; padding: 30px 28px; border-radius: 6px; background: var(--green-900); color: #fff; }
+.fmt__card { padding: 28px 26px; }
+.fmt__card h3 { font: 500 24px/1.2 var(--serif); margin: 10px 0 10px; }
+.fmt__card p { margin: 0; color: var(--ink-2); font-size: 16.5px; }
+@media (max-width: 900px) { .fmt { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 600px) { .format { padding: 8px 0 56px; } .fmt { grid-template-columns: 1fr; } .fmt__dur { padding: 22px; } .fmt__card { padding: 22px; } }
