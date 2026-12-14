@@ -335,3 +335,14 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .rvc.is-playing .rvc__round { border-color: var(--lime); }
 .rvc.is-hint .rvc__round { animation: rvPulse 1.4s ease-out infinite; }
 @media (max-width: 480px) { .rvc { gap: 14px; padding: 16px; } .rvc__round { width: 96px; height: 96px; } }
+
+/* ---------- ixcham footer ---------- */
+.foot--sm { padding: 44px 0 24px; }
+.foot__row { display: flex; align-items: center; justify-content: space-between; gap: 32px; padding-bottom: 28px; border-bottom: 1px solid rgba(255,255,255,.12); }
+.foot--sm .foot__desc { max-width: 520px; text-align: right; }
+.foot--sm .foot__bottom { padding-top: 18px; }
+@media (max-width: 720px) {
+  .foot__row { flex-direction: column; align-items: flex-start; gap: 16px; }
+  .foot--sm .foot__desc { text-align: left; }
+  .foot--sm .foot__bottom { flex-direction: column; gap: 6px; }
+}
